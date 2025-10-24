@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Aprendizaje - Inicio</title>
+    
+    <style>
+        /* =================================================== */
+        /* === VARIABLES Y ESTILOS GLOBALES === */
+        /* =================================================== */
+        :root {
+            /* Colores Base */
+            --primary-color: #1e88e5; /* Azul principal */
+            --secondary-color: #43a047; /* Verde completado/éxito */
+            --warning-color: #f57c00; /* Naranja en curso/recomendación */
+            --ia-primary-color: #3f51b5; /* Índigo para IA */
+            --user-bubble-color: #e3f2fd; 
+            --ia-bubble-color: #dcedc8; 
+            --background-light: #f4f6f8;
+            --text-dark: #333;
+            --border-light: #e0e0e0;
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --sidebar-width: 250px; /* Ancho de la barra lateral */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: var(--text-dark);
+            display: flex; 
+            min-height: 100vh;
+        }
+
+        /* --- BARRA LATERAL (SIDEBAR) --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            padding-top: 20px;
+            flex-shrink: 0; 
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            padding: 0 10px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            border-left: 5px solid transparent;
+            transition: background-color 0.3s, border-left-color 0.3s;
+            font-weight: bold;
+        }
+
+        .sidebar nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: var(--secondary-color);
+        }
+        
+        .sidebar nav a.active { /* Estilo para la página actual */
+            background-color: rgba(255, 255, 255, 0.15);
+            border-left-color: var(--secondary-color);
+        }
+
+        /* Contenedor principal de contenido */
+        .main-content {
+            flex-grow: 1;
+            padding: 20px;
+        }
+        
+        .section-container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        /* --- ESTILOS ESPECÍFICOS DE BIENVENIDA --- */
+        .welcome-title { 
+            font-size: 2.5em; 
+            color: var(--ia-primary-color); 
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .welcome-p {
+            font-size: 1.2em; 
+            color: var(--text-dark);
+            margin-bottom: 25px;
+        }
+
+        .key-features h3 {
+            color: var(--primary-color); 
+            border-bottom: 1px dashed var(--border-light); 
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+
+        .key-features ul {
+            list-style: none; 
+            padding: 20px 0; 
+            max-width: 500px; 
+            margin: 0 auto; 
+            text-align: left;
+        }
+
+        .key-features li {
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .key-features span {
+            font-weight: bold;
+        }
+
+        .btn-principal {
+            display: inline-block; 
+            padding: 12px 30px; 
+            background-color: var(--primary-color); 
+            color: white; 
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-principal:hover {
+            background-color: #1565c0; /* Un azul un poco más oscuro */
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <aside class="sidebar">
+        <h2>Dashboard</h2>
+        <nav>
+            <a href="index.html" class="active">🏡 Inicio</a>
+            <a href="panel_progreso.html">📈 Progreso</a>
+            <a href="diagnostico.html">📊 Diagnóstico</a>
+            <a href="tutor_ia.html">🤖 Tutor IA</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="section-container" style="text-align: center;">
+            <h2 class="welcome-title">
+                ¡Bienvenido(a) a tu Plataforma de Aprendizaje Personalizada! 🎓
+            </h2>
+            
+            <p class="welcome-p">
+                Estamos encantados de tenerte aquí. Nuestra plataforma está diseñada para ofrecerte una ruta de estudio inteligente y adaptativa. Usamos el diagnóstico para identificar tus brechas de conocimiento y te conectamos con un Tutor IA para resolver tus dudas al instante.
+            </p>
+            
+            <div class="key-features">
+                <h3>Explora las Funcionalidades Clave:</h3>
+
+                <ul>
+                    <li>
+                        <span style="color: var(--primary-color);">📈 Progreso:</span> Revisa tu avance en cada módulo y celebra tus logros.
+                    </li>
+                    <li>
+                        <span style="color: var(--primary-color);">📊 Diagnóstico:</span> Evalúa tus conocimientos y obtén rutas de estudio recomendadas automáticamente.
+                    </li>
+                    <li>
+                        <span style="color: var(--primary-color);">🤖 Tutor IA:</span> Obtén ayuda instantánea y explicaciones personalizadas en cualquier momento del día.
+                    </li>
+                </ul>
+            </div>
+
+            <a href="panel_progreso.html" class="btn-principal">
+                Comenzar mi ruta de aprendizaje
+            </a>
+        </div>
+    </main>
+
+</body>
+</html>

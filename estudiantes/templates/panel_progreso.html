@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de Progreso Interactivo 📈</title>
+<style>
+:root {
+    --primary-color: #1e88e5;
+    --secondary-color: #43a047;
+    --warning-color: #f57c00;
+    --error-color: #f44336;
+    --background-light: #f4f6f8;
+    --text-dark: #333;
+    --border-light: #e0e0e0;
+    --shadow-subtle: 0 4px 12px rgba(0,0,0,0.08);
+    --sidebar-width: 250px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-light);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    min-height: 100vh;
+    color: var(--text-dark);
+}
+
+/* Sidebar */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--primary-color);
+    color: white;
+    padding-top: 20px;
+    flex-shrink: 0;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 10px;
+}
+.sidebar nav a {
+    display: block;
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    border-left: 5px solid transparent;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+.sidebar nav a.active,
+.sidebar nav a:hover {
+    background-color: rgba(255,255,255,0.15);
+    border-left-color: var(--secondary-color);
+}
+
+/* Main content */
+.main-content {
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.section-container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow-subtle);
+}
+
+h2 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--border-light);
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Modulo progreso */
+.modulo-progreso { 
+    border: 1px solid var(--border-light); 
+    padding: 20px; 
+    margin-bottom: 15px; 
+    border-radius: 8px; 
+    transition: transform 0.2s;
+    position: relative;
+}
+.modulo-progreso:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+.progress-bar-container { 
+    background-color: var(--border-light); 
+    border-radius: 10px; 
+    overflow: hidden; 
+    height: 18px; 
+    margin-bottom: 10px; 
+}
+.progress-bar { 
+    height: 100%; 
+    color: transparent; 
+    width: 0;
+    transition: width 0.6s ease-in-out;
+}
+.estado-info { display: flex; justify-content: space-between; align-items: center; font-size: 0.9em; }
+.estado.completado { color: var(--secondary-color); font-weight: bold; }
+.estado.en-curso { color: var(--warning-color); font-weight: bold; }
+.estado.error { color: var(--error-color); font-weight: bold; }
+
+/* Botones de lecciones */
+.leccion-btn {
+    margin: 5px 5px 0 0;
+    padding: 6px 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 0.9em;
+}
+.leccion-btn:hover { background-color: #1565c0; }
+
+/* Boton navegación */
+.btn-navigation {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 15px;
+    background-color: #6c757d;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 20px;
+    transition: background-color 0.3s;
+}
+.btn-navigation:hover { background-color: #5a6268; }
+.btn-navigation span { margin-right: 8px; font-size: 1.2em; }
+
+/* Modal preguntas */
+#modalPreguntas {
+    display: none;
+    position: fixed;
+    top:0; left:0; right:0; bottom:0;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+.modal-content {
+    background-color: #fff;
+    padding:20px;
+    border-radius:10px;
+    width:90%;
+    max-width:600px;
+    max-height: 80%;
+    overflow-y:auto;
+}
+.modal-content h3 { margin-top:0; color: var(--primary-color);}
+.modal-content button { margin-top:10px; padding:8px 15px; border:none; border-radius:5px; background-color:var(--primary-color); color:white; cursor:pointer; }
+.modal-content button:hover { background-color:#1565c0; }
+.correcta { color: var(--secondary-color); font-weight:bold; }
+.incorrecta { color: var(--error-color); font-weight:bold; }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>Dashboard</h2>
+    <nav>
+        <a href="index.html">🏡 Inicio</a>
+        <a href="panel_progreso.html" class="active">📈 Progreso</a>
+        <a href="diagnostico.html">📊 Diagnóstico</a>
+    </nav>
+</aside>
+
+<main class="main-content">
+    <div class="section-container">
+        <a href="index.html" class="btn-navigation"><span>&larr;</span> Volver al Inicio</a>
+        <h2>Tu Progreso en Módulos 🚀</h2>
+
+        <div class="modulo-progreso" data-modulo="html">
+            <h3>Módulo 1: Introducción a HTML</h3>
+            <div class="progress-bar-container">
+                <div class="progress-bar" style="background-color: var(--secondary-color);"></div>
+            </div>
+            <div class="estado-info">
+                <p class="estado">Cargando...</p>
+                <span class="porcentaje-texto">0%</span>
+            </div>
+            <div class="lecciones">
+                <button class="leccion-btn" onclick="iniciarLeccion('html')">Lección 1</button>
+                <button class="leccion-btn" onclick="iniciarLeccion('html')">Lección 2</button>
+            </div>
+        </div>
+
+        <div class="modulo-progreso" data-modulo="css">
+            <h3>Módulo 2: Fundamentos de CSS</h3>
+            <div class="progress-bar-container">
+                <div class="progress-bar" style="background-color: var(--warning-color);"></div>
+            </div>
+            <div class="estado-info">
+                <p class="estado">Cargando...</p>
+                <span class="porcentaje-texto">0%</span>
+            </div>
+            <div class="lecciones">
+                <button class="leccion-btn" onclick="iniciarLeccion('css')">Lección 1</button>
+                <button class="leccion-btn" onclick="iniciarLeccion('css')">Lección 2</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Modal preguntas -->
+<div id="modalPreguntas">
+    <div class="modal-content">
+        <h3>Responde las preguntas</h3>
+        <div id="contenedorPreguntas"></div>
+        <button onclick="cerrarModal()">Cerrar</button>
+    </div>
+</div>
+
+<script>
+/* --- Progreso módulos --- */
+function cargarProgreso() {
+    document.querySelectorAll('.modulo-progreso').forEach(modulo=>{
+        const key='progreso_'+modulo.dataset.modulo;
+        let valor=parseInt(localStorage.getItem(key)||0);
+        const barra=modulo.querySelector('.progress-bar');
+        const estado=modulo.querySelector('.estado');
+        barra.style.width=valor+'%';
+        barra.style.backgroundColor=valor==100?'var(--secondary-color)':'var(--warning-color)';
+        estado.textContent=valor==100?'¡Módulo completado! 🎉':(valor>0?'En curso ✍️':'Sin iniciar');
+        estado.className='estado '+(valor==100?'completado':(valor>0?'en-curso':''));
+        modulo.querySelector('.porcentaje-texto').textContent=valor+'%';
+    });
+}
+function completarLeccion(modulo, porcentaje){
+    const key='progreso_'+modulo;
+    let valor=parseInt(localStorage.getItem(key)||0);
+    valor+=porcentaje;
+    if(valor>100) valor=100;
+    localStorage.setItem(key,valor);
+    cargarProgreso();
+}
+cargarProgreso();
+
+/* --- Preguntas interactivas --- */
+const preguntasPorModulo = {
+    html:[
+        {preg:'¿Qué significa HTML?', resp:'HyperText Markup Language'},
+        {preg:'¿HTML es un lenguaje de programación?', resp:'No'},
+        {preg:'¿Etiqueta para título principal?', resp:'h1'},
+        {preg:'¿Etiqueta para párrafo?', resp:'p'},
+        {preg:'¿Atributo para enlace?', resp:'href'},
+        {preg:'¿Etiqueta para lista ordenada?', resp:'ol'}
+    ],
+    css:[
+        {preg:'¿CSS sirve para?', resp:'Estilizar la web'},
+        {preg:'Propiedad color de fondo?', resp:'background-color'},
+        {preg:'Selector de ID?', resp:'#id'},
+        {preg:'Selector de clase?', resp:'.clase'},
+        {preg:'Propiedad para fuente?', resp:'font-family'},
+        {preg:'Propiedad para tamaño de fuente?', resp:'font-size'}
+    ]
+};
+
+function iniciarLeccion(modulo){
+    const todas = [...preguntasPorModulo[modulo]]; // copiar array
+    const seleccionadas=[];
+    while(seleccionadas.length<5 && todas.length>0){
+        const rand=Math.floor(Math.random()*todas.length);
+        const p=todas.splice(rand,1)[0];
+        seleccionadas.push(p);
+    }
+    mostrarPreguntas(seleccionadas, modulo);
+}
+
+function mostrarPreguntas(preguntas, modulo){
+    const contenedor=document.getElementById('contenedorPreguntas');
+    contenedor.innerHTML='';
+    let respuestasCorrectas = 0;
+
+    preguntas.forEach((p,i)=>{
+        const div=document.createElement('div');
+        div.innerHTML=`<p>${i+1}. ${p.preg}</p>
+        <input type="text" id="resp${i}" placeholder="Escribe tu respuesta..." style="width:90%;padding:5px;">
+        <span id="feedback${i}"></span>`;
+        contenedor.appendChild(div);
+
+        document.getElementById(`resp${i}`).addEventListener('input', function(){
+            const val=this.value.trim().toLowerCase();
+            const span=document.getElementById(`feedback${i}`);
+            if(val===p.resp.toLowerCase()){
+                span.textContent='✅ Correcto';
+                span.className='correcta';
+            } else {
+                span.textContent='❌ Incorrecto';
+                span.className='incorrecta';
+            }
+        });
+    });
+
+    const btn=document.createElement('button');
+    btn.textContent='Enviar respuestas';
+    btn.onclick=function(){
+        let correctas=0;
+        preguntas.forEach((p,i)=>{
+            const val=document.getElementById('resp'+i).value.trim().toLowerCase();
+            if(val===p.resp.toLowerCase()) correctas++;
+        });
+        alert(`Respondiste ${correctas} de ${preguntas.length} correctamente.`);
+        const porcentaje=correctas * 20; // cada respuesta vale 20%
+        completarLeccion(modulo, porcentaje);
+        cerrarModal();
+    };
+    contenedor.appendChild(btn);
+    document.getElementById('modalPreguntas').style.display='flex';
+}
+
+function cerrarModal(){
+    document.getElementById('modalPreguntas').style.display='none';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutor IA Profesional</title>
+<style>
+:root {
+    --ia-primary-color: #3f51b5; 
+    --user-bubble-color: #e3f2fd; 
+    --ia-bubble-color: #dcedc8; 
+    --shadow-subtle: 0 4px 12px rgba(0,0,0,0.08);
+}
+body { font-family: 'Segoe UI', sans-serif; background:#f4f6f8; margin:0; padding:0;}
+header { background-color: var(--ia-primary-color); color:white; padding:15px; text-align:center; }
+.chat-container { width:90%; max-width:600px; background:white; margin:40px auto; border-radius:12px; box-shadow:var(--shadow-subtle); display:flex; flex-direction:column; min-height:650px; overflow:hidden;}
+.chat-header { background-color: var(--ia-primary-color); color:white; text-align:center; padding:15px; font-size:1.4em;}
+#chat-box { flex-grow:1; padding:15px; overflow-y:auto; display:flex; flex-direction:column; gap:10px;}
+.mensaje-ia, .mensaje-usuario { padding:10px 15px; border-radius:18px; max-width:80%; word-wrap:break-word; }
+.mensaje-usuario { background: var(--user-bubble-color); align-self:flex-end; }
+.mensaje-ia { background: var(--ia-bubble-color); align-self:flex-start; }
+#chat-form { display:flex; padding:15px; border-top:1px solid #ddd; }
+#mensaje { flex-grow:1; padding:10px; border:1px solid #ccc; border-radius:20px; margin-right:10px; outline:none; }
+#chat-form button { background: var(--ia-primary-color); color:white; border:none; padding:10px 20px; border-radius:20px; cursor:pointer; }
+#btnReiniciar { margin:10px auto; padding:8px 20px; background:#f44336; color:white; border:none; border-radius:20px; cursor:pointer;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Tutor IA Profesional</h1>
+</header>
+
+<div class="chat-container">
+<div class="chat-header">Tutor IA 🤖</div>
+<div id="chat-box"></div>
+
+<form id="chat-form">
+<input type="text" id="mensaje" placeholder="Escribe tu pregunta..." required>
+<button type="submit">Enviar</button>
+</form>
+
+<button id="btnReiniciar">Reiniciar Conversación</button>
+</div>
+
+<script>
+const chatBox = document.getElementById('chat-box');
+const mensajeInput = document.getElementById('mensaje');
+
+function mostrarMensaje(texto, tipo){
+    const div = document.createElement('div');
+    div.className = tipo==='usuario'?'mensaje-usuario':'mensaje-ia';
+    div.innerHTML = `<strong>${tipo==='usuario'?'Tú':'Tutor IA'}</strong><br>${texto}`;
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+document.getElementById('chat-form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const mensaje = mensajeInput.value.trim();
+    if(!mensaje) return;
+    mostrarMensaje(mensaje, 'usuario');
+    mensajeInput.value = '';
+    mostrarMensaje('Escribiendo...', 'ia');
+
+    try{
+        const res = await fetch('http://localhost:3000/preguntar',{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({pregunta:mensaje})
+        });
+        const data = await res.json();
+        chatBox.lastChild.innerHTML = `<strong>Tutor IA</strong><br>${data.respuesta}`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }catch(err){
+        chatBox.lastChild.innerHTML = `<strong>Tutor IA</strong><br>Error: no se pudo obtener respuesta`;
+    }
+});
+
+document.getElementById('btnReiniciar').addEventListener('click', ()=>{
+    chatBox.innerHTML = '';
+    mostrarMensaje('¡Hola! Soy tu Tutor IA personal. Pregúntame sobre cualquier tema educativo.', 'ia');
+});
+
+// Mensaje inicial
+mostrarMensaje('¡Hola! Soy tu Tutor IA personal. Pregúntame sobre cualquier tema educativo.', 'ia');
+</script>
+
+</body>
+</html>

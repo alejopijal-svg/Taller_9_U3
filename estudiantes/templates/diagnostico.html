@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico Interactivo Profesional</title>
+    <style>
+        :root {
+            --primary-color: #1e88e5;
+            --secondary-color: #43a047;
+            --warning-color: #f57c00;
+            --error-color: #e53935;
+            --background-light: #f4f6f8;
+            --text-dark: #333;
+            --border-light: #e0e0e0;
+            --shadow-subtle: 0 4px 12px rgba(0,0,0,0.08);
+            --transition: 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .site-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .site-header a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .section-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-light);
+            padding-bottom: 10px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .pregunta {
+            margin-bottom: 25px;
+        }
+
+        .pregunta h3 {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color var(--transition);
+        }
+
+        label:hover {
+            background-color: #e0f7fa;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        #btnCalcular, #btnReiniciar, #btnAtras {
+            display: inline-block;
+            margin: 20px 10px 0 10px;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color var(--transition);
+        }
+
+        #btnCalcular, #btnReiniciar {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        #btnCalcular:hover, #btnReiniciar:hover {
+            background-color: var(--primary-color);
+        }
+
+        #btnAtras {
+            background-color: #555;
+            color: white;
+        }
+
+        #btnAtras:hover {
+            background-color: #333;
+        }
+
+        .puntuacion {
+            font-size: 1.3em;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            transition: background-color var(--transition);
+        }
+
+        .recomendaciones {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .recomendaciones li {
+            background-color: #fff3cd;
+            border: 1px solid var(--warning-color);
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .recomendaciones li h3 {
+            margin-top: 0;
+            border-bottom: 1px dashed var(--warning-color);
+            padding-bottom: 5px;
+        }
+
+        .recomendaciones li a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 15px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        #historial {
+            margin-top: 30px;
+        }
+
+        #historial h3 {
+            text-align: center;
+        }
+
+        #historial ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        #historial li {
+            background-color: #e1f5fe;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .section-container {
+                padding: 20px;
+            }
+            #btnCalcular, #btnReiniciar, #btnAtras {
+                width: 100%;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <h1>Plataforma de Aprendizaje</h1>
+    <nav>
+        <a href="panel_progreso.html">Panel de Progreso</a>
+        <a href="tutor_ia.html">Tutor IA</a>
+    </nav>
+</header>
+
+<main>
+    <div class="section-container">
+        <h2>Diagnóstico Interactivo Profesional</h2>
+
+        <form id="formDiagnostico">
+            <!-- Ejemplo de preguntas (10 preguntas) -->
+            <div class="pregunta">
+                <h3>1. ¿Qué es phishing?</h3>
+                <label><input type="radio" name="q1" value="correcta"> Un ataque para robar información personal</label>
+                <label><input type="radio" name="q1" value="incorrecta"> Una técnica de programación</label>
+                <label><input type="radio" name="q1" value="incorrecta"> Un antivirus</label>
+            </div>
+            <div class="pregunta">
+                <h3>2. ¿Cuál es la función de una tabla dinámica en Excel?</h3>
+                <label><input type="radio" name="q2" value="correcta"> Resumir y analizar grandes cantidades de datos</label>
+                <label><input type="radio" name="q2" value="incorrecta"> Crear gráficos 3D</label>
+                <label><input type="radio" name="q2" value="incorrecta"> Cambiar colores automáticamente</label>
+            </div>
+            <div class="pregunta">
+                <h3>3. ¿Qué significa HTTPS en una página web?</h3>
+                <label><input type="radio" name="q3" value="correcta"> Conexión segura y cifrada</label>
+                <label><input type="radio" name="q3" value="incorrecta"> Página web gratuita</label>
+                <label><input type="radio" name="q3" value="incorrecta"> Formato de video</label>
+            </div>
+            <div class="pregunta">
+                <h3>4. ¿Qué es una contraseña fuerte?</h3>
+                <label><input type="radio" name="q4" value="correcta"> Una combinación de letras, números y símbolos</label>
+                <label><input type="radio" name="q4" value="incorrecta"> "123456"</label>
+                <label><input type="radio" name="q4" value="incorrecta"> Tu nombre completo</label>
+            </div>
+            <div class="pregunta">
+                <h3>5. ¿Cuál es la función de la autenticación de dos factores?</h3>
+                <label><input type="radio" name="q5" value="correcta"> Añadir una capa extra de seguridad al iniciar sesión</label>
+                <label><input type="radio" name="q5" value="incorrecta"> Mejorar la velocidad del internet</label>
+                <label><input type="radio" name="q5" value="incorrecta"> Cambiar el fondo de pantalla automáticamente</label>
+            </div>
+            <div class="pregunta">
+                <h3>6. ¿Qué es un malware?</h3>
+                <label><input type="radio" name="q6" value="correcta"> Software diseñado para dañar o infiltrarse en un sistema</label>
+                <label><input type="radio" name="q6" value="incorrecta"> Un antivirus</label>
+                <label><input type="radio" name="q6" value="incorrecta"> Una red social</label>
+            </div>
+            <div class="pregunta">
+                <h3>7. ¿Cuál es la función de la función SI en Excel?</h3>
+                <label><input type="radio" name="q7" value="correcta"> Realizar decisiones lógicas según una condición</label>
+                <label><input type="radio" name="q7" value="incorrecta"> Ordenar datos alfabéticamente</label>
+                <label><input type="radio" name="q7" value="incorrecta"> Crear gráficos</label>
+            </div>
+            <div class="pregunta">
+                <h3>8. ¿Qué es la copia de seguridad (backup)?</h3>
+                <label><input type="radio" name="q8" value="correcta"> Guardar una copia de los datos para recuperarlos</label>
+                <label><input type="radio" name="q8" value="incorrecta"> Formatear el ordenador</label>
+                <label><input type="radio" name="q8" value="incorrecta"> Instalar programas nuevos</label>
+            </div>
+            <div class="pregunta">
+                <h3>9. ¿Qué es la nube (cloud)?</h3>
+                <label><input type="radio" name="q9" value="correcta"> Almacenamiento y servicios en internet</label>
+                <label><input type="radio" name="q9" value="incorrecta"> Disco duro físico</label>
+                <label><input type="radio" name="q9" value="incorrecta"> Software antivirus</label>
+            </div>
+            <div class="pregunta">
+                <h3>10. ¿Qué son las macros en Excel?</h3>
+                <label><input type="radio" name="q10" value="correcta"> Automatizaciones de tareas repetitivas</label>
+                <label><input type="radio" name="q10" value="incorrecta"> Tipos de gráficos</label>
+                <label><input type="radio" name="q10" value="incorrecta"> Fórmulas de suma</label>
+            </div>
+
+            <button type="button" id="btnCalcular">Calcular Resultado</button>
+            <button type="button" id="btnReiniciar" style="display:none;">Reiniciar Diagnóstico</button>
+            <button type="button" id="btnAtras">Atrás</button>
+        </form>
+
+        <!-- Resultados resumidos -->
+        <div id="resultadoFinal" style="display:none;">
+            <p class="puntuacion" id="puntuacionUsuario"></p>
+            <div id="recomendacionesResumen" style="text-align:center; font-size:1.1em; margin-top:20px;"></div>
+        </div>
+
+        <!-- Historial -->
+        <div id="historial">
+            <h3>Historial de Diagnósticos</h3>
+            <ul id="historialList"></ul>
+        </div>
+    </div>
+</main>
+
+<script>
+    function cargarHistorial() {
+        const historialList = document.getElementById("historialList");
+        historialList.innerHTML = "";
+        const historial = JSON.parse(localStorage.getItem("historialDiagnostico")) || [];
+        historial.forEach((item, index) => {
+            historialList.innerHTML += `<li>Intento ${index+1}: ${item.correctas} de ${item.total} correctas (${item.fecha})</li>`;
+        });
+    }
+
+    cargarHistorial();
+
+    const btnCalcular = document.getElementById("btnCalcular");
+    const btnReiniciar = document.getElementById("btnReiniciar");
+
+    btnCalcular.addEventListener("click", function() {
+        const form = document.getElementById("formDiagnostico");
+        const preguntas = form.querySelectorAll(".pregunta");
+        let correctas = 0;
+        let incorrectas = 0;
+
+        preguntas.forEach((pregunta) => {
+            const seleccionada = pregunta.querySelector("input[type='radio']:checked");
+            if(seleccionada && seleccionada.value === "correcta") correctas++;
+            else incorrectas++;
+        });
+
+        const totalPreguntas = preguntas.length;
+        const puntuacionElem = document.getElementById("puntuacionUsuario");
+        
+        const porcentaje = (correctas / totalPreguntas) * 100;
+        let color = '';
+        if(porcentaje >= 80) color = 'var(--secondary-color)';
+        else if(porcentaje >= 50) color = 'var(--warning-color)';
+        else color = 'var(--error-color)';
+        puntuacionElem.style.backgroundColor = color;
+        puntuacionElem.style.color = '#fff';
+        puntuacionElem.innerHTML = `Has obtenido <strong>${correctas}</strong> de <strong>${totalPreguntas}</strong> preguntas correctas.`;
+
+        const recomendacionesResumen = document.getElementById("recomendacionesResumen");
+        if(incorrectas === 0) recomendacionesResumen.innerText = "¡Excelente! No se detectaron brechas. 🎉";
+        else recomendacionesResumen.innerText = `Te recomendamos repasar ${incorrectas} tema(s) para mejorar tus conocimientos.`;
+
+        document.getElementById("resultadoFinal").style.display = "block";
+        btnCalcular.style.display = "none";
+        btnReiniciar.style.display = "inline-block";
+
+        const historial = JSON.parse(localStorage.getItem("historialDiagnostico")) || [];
+        historial.push({correctas, total: totalPreguntas, fecha: new Date().toLocaleString()});
+        localStorage.setItem("historialDiagnostico", JSON.stringify(historial));
+        cargarHistorial();
+    });
+
+    btnReiniciar.addEventListener("click", function() {
+        document.getElementById("formDiagnostico").reset();
+        document.getElementById("resultadoFinal").style.display = "none";
+        btnCalcular.style.display = "inline-block";
+        btnReiniciar.style.display = "none";
+    });
+
+    // Botón Atrás
+    const btnAtras = document.getElementById("btnAtras");
+    btnAtras.addEventListener("click", function() {
+        window.location.href = "index.html"; // Cambia "index.html" por la ruta de tu página principal
+    });
+</script>
+</body>
+</html>

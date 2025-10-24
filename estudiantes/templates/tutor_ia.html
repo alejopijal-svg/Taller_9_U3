@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutor IA Avanzado - Mini Tutor Profesional</title>
+<style>
+:root {
+    --ia-primary-color: #3f51b5; 
+    --user-bubble-color: #e3f2fd; 
+    --ia-bubble-color: #dcedc8; 
+    --shadow-subtle: 0 4px 12px rgba(0,0,0,0.08);
+    --text-dark: #333;
+    --background-light: #f4f6f8;
+    --transition: 0.3s ease;
+}
+
+body { font-family: 'Segoe UI', sans-serif; background: var(--background-light); margin:0; padding:0; line-height:1.6; color: var(--text-dark); }
+
+header { 
+    background-color: var(--ia-primary-color); 
+    color:white; 
+    padding:15px; 
+    text-align:center; 
+    position:relative;
+}
+
+#btnAtras {
+    position:absolute;
+    left:15px;
+    top:15px;
+    background-color:#283593;
+    color:white;
+    border:none;
+    border-radius:6px;
+    padding:6px 12px;
+    cursor:pointer;
+    transition:background-color var(--transition);
+}
+#btnAtras:hover { background-color:#1a237e; }
+
+.chat-container {
+    width:90%; max-width:650px; background:white; margin:40px auto; border-radius:12px; box-shadow:var(--shadow-subtle); display:flex; flex-direction:column; min-height:700px; overflow:hidden;
+}
+
+.chat-header { background-color: var(--ia-primary-color); color:white; text-align:center; padding:15px; font-size:1.4em; }
+
+#chat-box { flex-grow:1; padding:15px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+
+.mensaje-ia, .mensaje-usuario { padding:10px 15px; border-radius:18px; max-width:80%; word-wrap:break-word; animation:fadeIn 0.3s ease; }
+.mensaje-usuario { background-color: var(--user-bubble-color); align-self:flex-end; }
+.mensaje-ia { background-color: var(--ia-bubble-color); align-self:flex-start; }
+
+#chat-form { display:flex; padding:15px; border-top:1px solid #ddd; background-color:#fff; }
+#mensaje { flex-grow:1; padding:10px; border:1px solid #ccc; border-radius:20px; margin-right:10px; outline:none; }
+#chat-form button { background-color: var(--ia-primary-color); color:white; border:none; padding:10px 20px; border-radius:20px; cursor:pointer; transition: background-color var(--transition);}
+#chat-form button:hover { background-color:#303f9f; }
+
+#btnReiniciar { margin:10px auto; padding:8px 20px; background-color:#f44336; color:white; border:none; border-radius:20px; cursor:pointer; transition: background-color var(--transition);}
+#btnReiniciar:hover { background-color:#d32f2f; }
+
+@keyframes fadeIn { from{opacity:0; transform:translateY(5px);} to{opacity:1; transform:translateY(0);} }
+
+a.enlace-modulo { display:inline-block; margin-top:5px; padding:5px 10px; background-color: var(--ia-primary-color); color:white; border-radius:5px; text-decoration:none; font-size:0.9em;}
+a.enlace-modulo:hover { background-color:#303f9f; }
+
+@media(max-width:600px){ #mensaje{font-size:0.9em;} }
+</style>
+</head>
+<body>
+
+<header>
+    <button id="btnAtras">← Atrás</button>
+    <h1>Tutor IA Avanzado</h1>
+</header>
+
+<div class="chat-container">
+    <div class="chat-header">Tutor IA 🤖</div>
+    <div id="chat-box"></div>
+
+    <form id="chat-form">
+        <input type="text" id="mensaje" placeholder="Escribe tu pregunta..." required>
+        <button type="submit">Enviar</button>
+    </form>
+    <button id="btnReiniciar">Reiniciar Conversación</button>
+</div>
+
+<script>
+// Historial
+const chatBox = document.getElementById('chat-box');
+const mensajeInput = document.getElementById('mensaje');
+
+function mostrarMensaje(texto, tipo, guardar=true){
+    const div = document.createElement('div');
+    div.className = tipo==='usuario'?'mensaje-usuario':'mensaje-ia';
+    div.innerHTML = `<strong>${tipo==='usuario'?'Tú':'Tutor IA'}</strong><br>${texto}`;
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+    if(guardar) guardarHistorial(texto,tipo);
+}
+
+function guardarHistorial(texto, tipo){
+    const historial = JSON.parse(localStorage.getItem("historialChatIA"))||[];
+    historial.push({texto,tipo});
+    localStorage.setItem("historialChatIA", JSON.stringify(historial));
+}
+
+function cargarHistorial(){
+    const historial = JSON.parse(localStorage.getItem("historialChatIA"))||[];
+    historial.forEach(m=>mostrarMensaje(m.texto,m.tipo,false));
+}
+
+// Motor de conocimiento avanzado
+const conocimientos = [
+    {
+        temas: ['gravedad','física','movimiento'],
+        respuesta: 'La gravedad es la fuerza de atracción entre cuerpos con masa. Ejemplo: cuando sueltas una manzana, cae al suelo. Aprende más en nuestro módulo de <a href="#" class="enlace-modulo">Física Básica</a>.'
+    },
+    {
+        temas: ['seguridad','contraseña','phishing','ciberseguridad','hacking'],
+        respuesta: 'La seguridad digital protege tus datos y cuentas. Usa contraseñas fuertes y autenticación en dos pasos. Revisa el módulo de <a href="#" class="enlace-modulo">Seguridad Digital</a>.'
+    },
+    {
+        temas: ['excel','hojas de cálculo','sheets','tablas dinámicas'],
+        respuesta: 'Excel y Sheets permiten análisis de datos, tablas dinámicas y gráficos. Te recomiendo el módulo de <a href="#" class="enlace-modulo">Excel Avanzado</a>.'
+    },
+    {
+        temas: ['programación','python','javascript','c++','java','desarrollo web'],
+        respuesta: 'Aprender a programar te permite crear software y automatizar tareas. Consulta el módulo de <a href="#" class="enlace-modulo">Programación</a>.'
+    },
+    {
+        temas: ['matemáticas','álgebra','geometría','cálculo','estadística'],
+        respuesta: 'Podemos practicar matemáticas y resolver problemas paso a paso. Mira el módulo de <a href="#" class="enlace-modulo">Matemáticas</a>.'
+    },
+    {
+        temas: ['historia','cultura','civilización','arte'],
+        respuesta: 'La historia y la cultura nos enseñan sobre nuestro pasado y sociedad. Explora el módulo de <a href="#" class="enlace-modulo">Historia y Cultura</a>.'
+    }
+];
+
+// Función para analizar múltiples temas en la pregunta
+function generarRespuestaIA(input){
+    const lower = input.toLowerCase();
+    const respuestasEncontradas = [];
+
+    conocimientos.forEach(item => {
+        for(const tema of item.temas){
+            if(lower.includes(tema) && !respuestasEncontradas.includes(item.respuesta)){
+                respuestasEncontradas.push(item.respuesta);
+            }
+        }
+    });
+
+    if(respuestasEncontradas.length === 0){
+        return 'No estoy seguro de cómo responder eso completamente, pero puedes preguntar sobre seguridad digital, Excel, matemáticas, programación, física, historia o cultura.';
+    }
+
+    return respuestasEncontradas.join('<br><br>');
+}
+
+// Eventos del chat
+document.getElementById('chat-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const mensaje = mensajeInput.value.trim();
+    if(!mensaje) return;
+    mostrarMensaje(mensaje,'usuario');
+    mensajeInput.value = '';
+    mostrarMensaje('Escribiendo...', 'ia', false);
+    setTimeout(()=>{
+        const respuesta = generarRespuestaIA(mensaje);
+        chatBox.lastChild.innerHTML = `<strong>Tutor IA</strong><br>${respuesta}`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }, 600);
+});
+
+document.getElementById('btnReiniciar').addEventListener('click', function(){
+    chatBox.innerHTML = '';
+    localStorage.removeItem("historialChatIA");
+    mostrarMensaje('¡Hola! Soy tu Tutor IA personal. Pregúntame sobre cualquier tema educativo.', 'ia', false);
+});
+
+// Botón Atrás
+document.getElementById('btnAtras').addEventListener('click', function(){
+    window.location.href = "index.html"; // Cambia a tu página principal
+});
+
+// Inicializa conversación
+cargarHistorial();
+if(chatBox.innerHTML==='') mostrarMensaje('¡Hola! Soy tu Tutor IA personal. Pregúntame sobre cualquier tema educativo.', 'ia', false);
+</script>
+
+</body>
+</html>

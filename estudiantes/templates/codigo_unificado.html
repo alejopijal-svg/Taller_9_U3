@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Plataforma Educativa{% endblock %}</title>
+    
+    <style>
+        /* =================================================== */
+        /* === VARIABLES Y ESTILOS GLOBALES === */
+        /* =================================================== */
+        :root {
+            --primary-color: #1e88e5; /* Azul principal */
+            --secondary-color: #43a047; /* Verde completado/éxito */
+            --warning-color: #f57c00; /* Naranja en curso/recomendación */
+            --ia-primary-color: #3f51b5; /* Índigo para IA */
+            --user-bubble-color: #e3f2fd; 
+            --ia-bubble-color: #dcedc8; 
+            --background-light: #f4f6f8;
+            --text-dark: #333;
+            --border-light: #e0e0e0;
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --sidebar-width: 250px; /* Ancho de la barra lateral */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: var(--text-dark);
+            display: flex; /* Habilita el diseño de barra lateral y contenido principal */
+            min-height: 100vh;
+        }
+
+        /* --- BARRA LATERAL (SIDEBAR) --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            padding-top: 20px;
+            flex-shrink: 0; /* Evita que se encoja */
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            padding: 0 10px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            border-left: 5px solid transparent;
+            transition: background-color 0.3s, border-left-color 0.3s;
+            font-weight: bold;
+        }
+
+        .sidebar nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: var(--secondary-color);
+        }
+        
+        /* Contenedor principal de contenido (Abarca el espacio restante) */
+        .main-content {
+            flex-grow: 1;
+            padding: 20px;
+        }
+        
+        .section-container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-light);
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        /* --- ESTILOS DE MÓDULOS (Existentes) --- */
+        .modulo-progreso { border: 1px solid var(--border-light); padding: 20px; margin-bottom: 15px; border-radius: 8px; }
+        .progress-bar-container { background-color: var(--border-light); border-radius: 10px; overflow: hidden; height: 18px; margin-bottom: 10px; }
+        .progress-bar { height: 100%; background-color: var(--secondary-color); color: transparent; }
+        .estado.completado { color: var(--secondary-color); }
+        .estado.en-curso { color: var(--warning-color); }
+        .puntuacion { padding: 15px; background-color: #e9ecef; border-radius: 8px; text-align: center; }
+        ul.recomendaciones { list-style: none; padding: 0; }
+        ul.recomendaciones li { background-color: #fff3cd; border: 1px solid var(--warning-color); padding: 20px; border-radius: 10px; text-align: left; margin-bottom: 15px; }
+        .btn-principal { display: inline-block; padding: 10px 25px; background-color: var(--secondary-color); color: white; border-radius: 5px; text-decoration: none; }
+        
+        /* ESTILOS DEL TUTOR IA */
+        .chat-container { width: 95%; max-width: 600px; background-color: white; border-radius: 12px; box-shadow: var(--shadow-subtle); display: flex; flex-direction: column; min-height: 500px; margin: 20px auto; }
+        .chat-container h1 { background-color: var(--ia-primary-color); color: white; padding: 15px; margin: 0; text-align: center; border-top-left-radius: 12px; border-top-right-radius: 12px;}
+        #chat-box { flex-grow: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .mensaje-ia, .mensaje-usuario { padding: 10px 15px; border-radius: 18px; max-width: 80%; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        .mensaje-usuario { background-color: var(--user-bubble-color); align-self: flex-end; }
+        .mensaje-ia { background-color: var(--ia-bubble-color); align-self: flex-start; }
+        #chat-form { display: flex; padding: 15px; border-top: 1px solid #ddd; }
+        #mensaje { flex-grow: 1; padding: 10px; border: 1px solid #ccc; border-radius: 20px; margin-right: 10px; outline: none; }
+        #chat-form button { background-color: var(--ia-primary-color); color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    
+    <aside class="sidebar">
+        <h2>Dashboard</h2>
+        <nav>
+            <a href="index.html">🏡 Inicio</a>
+            <a href="panel_progreso.html">📈 Progreso</a>
+            <a href="diagnostico.html">📊 Diagnóstico</a>
+            <a href="tutor_ia.html">🤖 Tutor IA</a>
+        </nav>
+    </aside>
+
+
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {% block scripts %}
+    {% endblock %}
+
+</body>
+</html>
